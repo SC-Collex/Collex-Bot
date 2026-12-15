@@ -1,0 +1,48 @@
+# Collex
+
+> Collex is a multifunctional Discord bot for Supercell game modding, bringing modding tools and asset utilities directly into Discord servers.
+
+## Overview
+
+Collex is an independent community-developed Discord bot designed for Supercell game modding workflows, including Brawl Stars and Clash Royale. Its public functionality includes game asset search and retrieval, fingerprint version comparison, 3D model processing and conversion, texture conversion and decoding, SC/SCW scene utilities, face-resource search and retrieval, CSV compression/decompression, and JSON-to-Discord-embed conversion.
+
+Collex is not an official Supercell product and is not affiliated with or endorsed by Supercell.
+
+## Documentation
+
+- README.md: project overview and getting started.
+- COMMANDS.md: public commands, aliases, syntax, and examples.
+- FORMATS.md: supported file formats and registered operations.
+- FAQ.md: common user questions.
+
+## Command groups
+
+- Asset search: `find`, `send`, `tex`.
+- Version comparison: `compare`, `scdiff`.
+- 3D model processing: `fixglb`, `glb2sc`, `uv`, `smoothshade`, `glbanim`, `scwanim`.
+- Model conversions: `glb2fbx`, `fbx2glb`, `obj2glb`, `glb2obj`, `glb2stl`, `stl2glb`, `dae2glb`, `glb2dae`, `dae2fbx`, `fbx2dae`, GLB/FBX/OBJ/STL/DAE/BLEND conversions, and SCW/DAE conversions.
+- Texture tools: `sctx2png`, `png2sctx`, `sctxdecode`, `ktx2png`, `png2ktx`, `pvr2png`, `png2pvr`.
+- SC scene tools: `scinfo`, `sc2png`, `scdowngrade`, `sc2gif`, `sc2frames`, `firstframe`, `exportname`.
+- Face tools: `faceraw`, `faceraws`, `face`.
+- Data utilities: `csvc`, `csvd`, `embed`.
+- Bot information: `help`, `commands`, `ping`, `load`, `credits`, `invite`.
+
+## Usage basics
+
+The examples use `!` as the prefix. Use `!help` or `!commands` in Discord to view the bot's help output. Many file-processing commands accept an attachment on the command message or a reply to a message containing the input file.
+
+## Asset search prefixes
+
+- `vNN` or `NN`: Global Brawl Stars version.
+- `cnNN`: Chinese Brawl Stars version.
+- `crNN`: Clash Royale version.
+
+Examples: `!find v70 shelly geo`, `!find cn68 colette`, `!find cr glb`.
+
+## Important accuracy notes
+
+- File availability depends on the fingerprint data and versions configured for Collex.
+- A command being registered does not guarantee compatibility with every file variant.
+- Conversion workflows may not preserve all format-specific data, such as materials, rigs, or animation features.
+- Do not describe Collex as an official Supercell service.
+- For exact syntax, aliases, and input requirements, consult COMMANDS.md and the live `!help` output.

@@ -14,9 +14,9 @@ Find assets. Fix models. Convert textures. Export scenes. All from a single chat
 [**Add Collex to Discord**](https://discord.com/oauth2/authorize?client_id=1504883703694758080&scope=bot&permissions=52288)
 
 [Quick Start](#quick-start) •
-[Commands](#command-reference) •
+[Commands](docs/COMMANDS.md) •
 [Workflows](#workflows) •
-[FAQ](#faq) •
+[FAQ](docs/FAQ.md) •
 [Invite & Permissions](#add-collex-to-your-server)
 
 </div>
@@ -373,6 +373,23 @@ No, `!glbanim` accepts raw geometry and animation GLBs.
 | `embed` | `json2embed`, `j2e` |
 | `credits` | `c`, `credit` |
 | `invite` | `inv` |
+
+---
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [Command reference](docs/COMMANDS.md) | Every command, alias, input and example |
+| [FAQ](docs/FAQ.md) | Answers to common questions |
+| [Supported formats](docs/FORMATS.md) | File formats and the operations available for each |
+| [Guides](docs/GUIDES/README.md) | Step-by-step tutorials |
+| [Glossary](docs/GLOSSARY.md) | Modding terms explained |
+| [Support](docs/SUPPORT.md) | Troubleshooting, bug reports and the support server |
+| [Privacy policy](docs/PRIVACY.md) | What data Collex handles |
+| [Terms of use](docs/TERMS.md) | Acceptable use and disclaimers |
+| [Changelog](docs/CHANGELOG.md) | Notable changes |
+| [Security](SECURITY.md) | Reporting abuse or security issues |
 
 ---
 

@@ -4,7 +4,7 @@
 
 Get help, report bugs, request features and follow updates in the official server.
 
-[Back to README](README.md) | [Add Collex](https://discord.com/oauth2/authorize?client_id=1504883703694758080&scope=bot&permissions=52288)
+[Back to README](../README.md) | [Add Collex](https://discord.com/oauth2/authorize?client_id=1504883703694758080&scope=bot&permissions=52288)
 
 ---
 
@@ -22,7 +22,7 @@ Most problems come from one of these causes.
 | Converted model looks wrong | Try `!fixglb` first for flat models, or `!uv` and `!smoothshade` for UV and shading problems |
 | `!sc2frames` or `!firstframe` fails | Make sure the export name is correct and that you included the scene and texture `.sc` files, or a combined `characters.sc` |
 
-See the full list of commands in [commands.md](commands.md).
+See the full list of commands in [COMMANDS.md](COMMANDS.md).
 
 ## Reporting a bug
 
@@ -49,6 +49,10 @@ Describe the task you are trying to do, not only the command you want. Include a
 ## Useful links
 
 - [Add Collex to your server](https://discord.com/oauth2/authorize?client_id=1504883703694758080&scope=bot&permissions=52288)
-- [Commands](docs/COMMANDS.md)
-- [Privacy policy](docs/PRIVACY.md)
-- [Guides](docs/README.md)
+- [Commands](COMMANDS.md)
+- [FAQ](FAQ.md)
+- [Supported formats](FORMATS.md)
+- [Privacy policy](PRIVACY.md)
+- [Terms of use](TERMS.md)
+- [Guides](GUIDES/README.md)
+- [Changelog](CHANGELOG.md)

@@ -8,12 +8,23 @@ Collex is an independent community-developed Discord bot designed for Supercell 
 
 Collex is not an official Supercell product and is not affiliated with or endorsed by Supercell.
 
+## Links
+
+- Invite the bot: https://discord.com/oauth2/authorize?client_id=1504883703694758080&scope=bot&permissions=52288
+- Support server: https://discord.gg/RFNVxd6TzD
+
 ## Documentation
 
-- README.md: project overview and getting started.
-- COMMANDS.md: public commands, aliases, syntax, and examples.
-- FORMATS.md: supported file formats and registered operations.
-- FAQ.md: common user questions.
+- [README](https://github.com/SC-Collex/collex-bot/blob/main/README.md): project overview and getting started.
+- [Command reference](https://github.com/SC-Collex/collex-bot/blob/main/docs/COMMANDS.md): public commands, aliases, syntax, and examples.
+- [Supported formats](https://github.com/SC-Collex/collex-bot/blob/main/docs/FORMATS.md): supported file formats and registered operations.
+- [FAQ](https://github.com/SC-Collex/collex-bot/blob/main/docs/FAQ.md): common user questions and troubleshooting.
+- [Guides](https://github.com/SC-Collex/collex-bot/blob/main/docs/GUIDES/README.md): step-by-step tutorials.
+- [Glossary](https://github.com/SC-Collex/collex-bot/blob/main/docs/GLOSSARY.md): definitions of modding terms.
+- [Support](https://github.com/SC-Collex/collex-bot/blob/main/docs/SUPPORT.md): troubleshooting and how to get help.
+- [Privacy policy](https://github.com/SC-Collex/collex-bot/blob/main/docs/PRIVACY.md): what data Collex handles.
+- [Terms of use](https://github.com/SC-Collex/collex-bot/blob/main/docs/TERMS.md): acceptable use and disclaimers.
+- [Changelog](https://github.com/SC-Collex/collex-bot/blob/main/docs/CHANGELOG.md): notable changes.
 
 ## Command groups
 
@@ -45,4 +56,5 @@ Examples: `!find v70 shelly geo`, `!find cn68 colette`, `!find cr glb`.
 - A command being registered does not guarantee compatibility with every file variant.
 - Conversion workflows may not preserve all format-specific data, such as materials, rigs, or animation features.
 - Do not describe Collex as an official Supercell service.
-- For exact syntax, aliases, and input requirements, consult COMMANDS.md and the live `!help` output.
+- Collex is closed source. Only its documentation is published in this repository.
+- For exact syntax, aliases, and input requirements, consult the command reference and the live `!help` output.

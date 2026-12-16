@@ -55,5 +55,7 @@ The conversion map above lists the directions that have registered commands. Som
 
 ## Related commands
 
-- See [COMMANDS.md](docs/COMMANDS.md) for command syntax and aliases.
+- See [COMMANDS.md](COMMANDS.md) for command syntax and aliases.
 - Use `!help` or `!commands` in Discord for the bot's current command interface.
+- See [GLOSSARY.md](GLOSSARY.md) for definitions of modding terms used here.
+- See [FAQ.md](FAQ.md) for common questions.

@@ -9,6 +9,25 @@
     try { localStorage.setItem('collex-theme', next); } catch (e) {}
   });
 
+  // ---- Mobile menu
+  var header = document.querySelector('.site-header'), burger = document.getElementById('burger');
+  function setMenu(open) {
+    header.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  if (burger) {
+    burger.addEventListener('click', function () { setMenu(!header.classList.contains('open')); });
+    document.querySelectorAll('#nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('click', function (e) { if (header.classList.contains('open') && !header.contains(e.target)) setMenu(false); });
+    window.addEventListener('resize', function () { if (innerWidth > 760) setMenu(false); });
+  }
+  // Docs sidebar starts collapsed on small screens
+  var sideDetails = document.querySelector('.side-toggle');
+  if (sideDetails && window.matchMedia && matchMedia('(max-width: 900px)').matches) sideDetails.removeAttribute('open');
+
   // ---- Copy buttons on code blocks
   document.querySelectorAll('.prose pre').forEach(function (pre) {
     var b = document.createElement('button');

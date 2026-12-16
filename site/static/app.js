@@ -78,21 +78,24 @@
   var SCENES = [
     [
       { who: 'user', text: '!find shelly geo' },
-      { who: 'bot', embed: { title: 'Search results: shelly geo', items: ['shelly_geo.glb', 'shelly_redux_geo.glb'], foot: 'Executed by ' + USER + ' | send a result with !send <number>' } },
+      { who: 'bot', embed: { title: 'Search results: shelly geo', items: ['shelly_geo.glb', 'shelly_redux_geo.glb'] } },
       { who: 'user', text: '!send 1' },
       { who: 'bot', text: 'Here is your file.', file: { name: 'shelly_geo.glb', icon: 'file' } }
     ],
     [
       { who: 'user', file: { name: 'shelly_geo.glb', icon: 'file' } },
       { who: 'user', text: '!glb2fbx', reply: USER },
-      { who: 'bot', text: 'Converted GLB to FBX.', file: { name: 'shelly_geo.fbx', icon: 'file' }, foot: 'Executed by ' + USER }
+      { who: 'bot', text: 'Converted GLB to FBX.', file: { name: 'shelly_geo.fbx', icon: 'file' } }
     ],
     [
       { who: 'user', text: '!faceraw colette' },
-      { who: 'bot', text: 'Transparent face cutout ready.', file: { name: 'colette.png', icon: 'img' }, foot: 'Executed by ' + USER }
+      { who: 'bot', text: 'Transparent face cutout ready.', file: { name: 'colette.png', icon: 'img' } }
     ]
   ];
-  var BOT_AV = '<img src="' + (document.querySelector('link[rel=icon]') || { href: '' }).getAttribute('href') + '" alt="">';
+  var BASE = (document.querySelector('link[rel=icon]').getAttribute('href') || '').replace(/\/favicon\.svg$/, '');
+  var ICON_SRC = document.querySelector('link[rel=icon]').getAttribute('href');
+  var BOT_AV = '<img src="' + BASE + '/assets/img/collex.png" alt="" onerror="this.onerror=null;this.src=\'' + ICON_SRC + '\'">';
+  var USER_AV = '<img src="' + BASE + '/assets/img/me.png" alt="" onerror="this.remove()">';
   var token = 0, minute = 12, shown = false, visible = true;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -110,11 +113,10 @@
     if (s.reply) body = '<div class="rep"><span>Replying to <b>' + esc(s.reply) + '</b> shelly_geo.glb</span></div>' + body;
     if (s.text) body += '<div class="mt">' + (/^[!]/.test(s.text) ? '<code>' + esc(s.text) + '</code>' : esc(s.text)) + '</div>';
     if (s.embed) {
-      body += '<div class="emb"><h4>' + esc(s.embed.title) + '</h4><ol>' + s.embed.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ol><div class="ft">' + esc(s.embed.foot) + '</div></div>';
+      body += '<div class="emb"><h4>' + esc(s.embed.title) + '</h4><ol>' + s.embed.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ol></div>';
     }
     if (s.file) body += fileHtml(s.file);
-    if (s.foot && !s.embed) body += '<div class="emb ft-only" style="border-left-color:var(--green);margin-top:6px;padding:6px 10px"><div class="ft" style="margin:0">' + esc(s.foot) + '</div></div>';
-    var av = bot ? '<div class="av bot">' + BOT_AV + '</div>' : '<div class="av" style="background:#e07a5f">M</div>';
+    var av = bot ? '<div class="av bot">' + BOT_AV + '</div>' : '<div class="av" style="background:#e07a5f">M' + USER_AV + '</div>';
     return '<div class="m">' + av + '<div class="mb">' + body + '</div></div>';
   }
   function append(s) {

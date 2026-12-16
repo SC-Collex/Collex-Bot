@@ -71,7 +71,7 @@ a:hover{text-decoration-thickness:2px}
 .m:hover{background:#00000010}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;overflow:hidden}
-.av img{width:100%;height:100%}
+.av{position:relative}.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .av.bot{background:var(--accent)}
 .mb{min-width:0;flex:1}
 .mh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}

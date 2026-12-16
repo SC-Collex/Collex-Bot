@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{CANON}}">
+<meta name="theme-color" content="#1e1f22">
+<script>try{var t=localStorage.getItem("collex-theme");document.documentElement.setAttribute("data-theme",t||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+<link rel="icon" href="{{BASE}}/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Collex">
+<meta property="og:type" content="{{OGTYPE}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:url" content="{{CANON}}">
+<meta property="og:image" content="{{SITE_URL}}/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{TITLE}}">
+<meta name="twitter:description" content="{{DESC}}">
+<meta name="twitter:image" content="{{SITE_URL}}/assets/og.png">
+<link rel="stylesheet" href="{{BASE}}/assets/style.css">
+{{EXTRA_HEAD}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap bar">
+<a class="brand" href="{{BASE}}/"><img src="{{BASE}}/favicon.svg" alt="" width="28" height="28"><span>Collex</span></a>
+<nav aria-label="Main">{{NAV}}</nav>
+<button class="theme" id="theme" type="button" aria-label="Switch between dark and light theme"><svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button>
+<a class="btn primary sm" href="{{INVITE}}" rel="noopener">Add to Discord</a>
+</div></header>
+{{BODY}}
+<footer class="site-footer"><div class="wrap">
+<div class="cols">
+<div><strong>Collex</strong><p>A free, independent Discord bot for Supercell game modding.</p></div>
+<div><strong>Docs</strong><a href="{{BASE}}/commands/">Commands</a><a href="{{BASE}}/guides/">Guides</a><a href="{{BASE}}/faq/">FAQ</a><a href="{{BASE}}/formats/">Formats</a><a href="{{BASE}}/glossary/">Glossary</a></div>
+<div><strong>Popular</strong><a href="{{BASE}}/brawl-stars-modding-bot/">Brawl Stars modding bot</a><a href="{{BASE}}/brawl-stars-3d-models/">Brawl Stars 3D models</a><a href="{{BASE}}/convert-glb-to-fbx/">GLB to FBX</a><a href="{{BASE}}/convert-sc-to-png/">SC to PNG</a></div>
+<div><strong>Project</strong><a href="{{SUPPORT}}" rel="noopener">Support server</a><a href="{{BASE}}/support/">Support docs</a><a href="{{BASE}}/privacy/">Privacy</a><a href="{{BASE}}/terms/">Terms</a><a href="{{BASE}}/changelog/">Changelog</a><a href="{{REPO}}" rel="noopener">Documentation on GitHub</a></div>
+</div>
+<p class="legal">Collex is an independent community project. It is not affiliated with, endorsed by or sponsored by Supercell. Supercell, Brawl Stars, Clash Royale and related names and assets belong to their respective owners.</p>
+</div></footer>
+<script src="{{BASE}}/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,15 +1,15 @@
 /* Collex site. Dark by default, light via [data-theme="light"]. Chat-app inspired, original artwork. */
 :root,[data-theme="dark"]{
   --bg:#313338;--bg2:#2b2d31;--bg3:#1e1f22;--bg4:#232428;--hover:#35373c;--line:#3f4147;
-  --text:#dbdee1;--head:#f2f3f5;--muted:#949ba4;--link:#00a8fc;--accent:#5865f2;--accent-h:#4752c4;
+  --text:#dbdee1;--head:#f2f3f5;--muted:#a1a0a6;--link:#e9a0c0;--accent:#c4607c;--accent-h:#a94d68;--pink:#e9a0c0;
   --green:#23a55a;--code:#1e1f22;--code-text:#e3e5e8;--shadow:0 8px 28px rgba(0,0,0,.35);
-  --embed:#2b2d31;--hero1:#1a1b3a;--hero2:#313338;
+  --embed:#2b2d31;--hero1:#3a1d2c;--hero2:#313338;
 }
 [data-theme="light"]{
   --bg:#ffffff;--bg2:#f2f3f5;--bg3:#e3e5e8;--bg4:#ebedef;--hover:#e8eaed;--line:#d9dce1;
-  --text:#2e3338;--head:#060607;--muted:#5c6370;--link:#0068e0;--accent:#5865f2;--accent-h:#4752c4;
+  --text:#2e3338;--head:#060607;--muted:#5c6370;--link:#a8405f;--accent:#c4607c;--accent-h:#a94d68;--pink:#e9a0c0;
   --green:#1a8a47;--code:#f2f3f5;--code-text:#2e3338;--shadow:0 8px 28px rgba(20,24,40,.12);
-  --embed:#f2f3f5;--hero1:#e9ebff;--hero2:#ffffff;
+  --embed:#f2f3f5;--hero1:#fbe6ef;--hero2:#ffffff;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;color-scheme:dark}
@@ -17,7 +17,7 @@ html{scroll-behavior:smooth;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "gg sans","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 a{color:var(--link);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px;border-radius:6px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px;z-index:30}
 .skip:focus{left:8px}
@@ -36,7 +36,7 @@ a:hover{text-decoration-thickness:2px}
 .i-sun{display:none}[data-theme="light"] .i-sun{display:block}[data-theme="light"] .i-moon{display:none}
 .btn{display:inline-block;padding:9px 18px;border-radius:8px;border:0;color:var(--head);text-decoration:none;font-weight:700;background:var(--bg4);transition:background .15s,transform .1s}
 .btn:hover{background:var(--hover);transform:translateY(-1px)}
-.btn.primary{background:var(--accent);color:#fff}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 35%,transparent)}
 .btn.primary:hover{background:var(--accent-h)}
 .btn.sm{padding:7px 14px;font-size:.92rem}
 .btn.lg{padding:14px 24px;font-size:1.05rem;border-radius:10px}
@@ -46,11 +46,12 @@ a:hover{text-decoration-thickness:2px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.1;margin:.25em 0 .45em;letter-spacing:-.025em;color:var(--head)}
 .kicker{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.09em;font-size:.78rem;margin:0}
-[data-theme="dark"] .kicker{color:#949cff}
+[data-theme="dark"] .kicker{color:var(--pink)}
+[data-theme="light"] .kicker{color:#a8405f}
 .lead{font-size:1.12rem;color:var(--muted);max-width:52ch}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 20px}
 .ticks{list-style:none;margin:0;padding:0;display:grid;gap:6px;color:var(--muted);font-size:.95rem}
-.ticks li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:10px}
+.ticks li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-right:10px}
 
 /* chat demo */
 .demo-col{min-width:0}

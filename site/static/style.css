@@ -193,3 +193,4 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--accent);bac
   .hero{padding-top:36px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.logo{border-radius:7px}

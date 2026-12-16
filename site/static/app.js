@@ -92,7 +92,7 @@
       { who: 'bot', text: 'Transparent face cutout ready.', file: { name: 'colette.png', icon: 'img' } }
     ]
   ];
-  var BASE = (document.querySelector('link[rel=icon]').getAttribute('href') || '').replace(/\/favicon\.svg$/, '');
+  var BASE = (document.querySelector('link[rel=icon]').getAttribute('href') || '').replace(/\/favicon\.png$/, '');
   var ICON_SRC = document.querySelector('link[rel=icon]').getAttribute('href');
   var BOT_AV = '<img src="' + BASE + '/assets/img/collex.png" alt="" onerror="this.onerror=null;this.src=\'' + ICON_SRC + '\'">';
   var USER_AV = '<img src="' + BASE + '/assets/img/me.png" alt="" onerror="this.remove()">';

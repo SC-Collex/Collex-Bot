@@ -402,7 +402,7 @@ def build_misc():
     shutil.copytree(SITE / "static", DIST / "assets", dirs_exist_ok=True)
     if (ROOT / "llms.txt").exists():
         shutil.copy(ROOT / "llms.txt", DIST / "llms.txt")
-    shutil.copy(SITE / "static" / "favicon.svg", DIST / "favicon.svg")
+    shutil.copy(SITE / "static" / "favicon.png", DIST / "favicon.png")
     urls = "".join(f"<url><loc>{SITE_URL}/{s + '/' if s else ''}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>" for s, p in pages)
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>")
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")

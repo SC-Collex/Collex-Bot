@@ -453,6 +453,8 @@ def build_ai_files():
 def build_misc():
     shutil.copytree(SITE / "static", DIST / "assets", dirs_exist_ok=True)
     build_ai_files()
+    if (SITE / "root").exists():
+        shutil.copytree(SITE / "root", DIST, dirs_exist_ok=True)
     shutil.copy(SITE / "static" / "favicon.png", DIST / "favicon.png")
     urls = "".join(f"<url><loc>{SITE_URL}/{s + '/' if s else ''}</loc><lastmod>{lm}</lastmod></url>" for s, p, lm in pages)
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>")

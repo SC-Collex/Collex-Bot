@@ -335,99 +335,69 @@ def build_home():
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         "keywords": "Brawl Stars modding bot, Supercell modding, Brawl Stars 3D models, GLB to FBX, SC to PNG, SCTX converter, faceraw"})
     site_ld = jsonld({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": f"{SITE_URL}/"})
-    feats = [
-        ("Find and download assets", "Fuzzy search Brawl Stars (Global and CN) and Clash Royale files by version, then download them in one command.", "/guides/find-and-download-assets/"),
-        ("Convert 3D models", "GLB, FBX, OBJ, STL, DAE, BLEND and SCW conversion, plus GLB repair, UV fix and animation merging.", "/guides/convert-and-fix-3d-models/"),
-        ("Convert textures", "SCTX, KTX and PVR to PNG and back, with a beta SCTX decoder.", "/commands/#texture-conversion-and-decoding"),
-        ("Export SC scenes", "Inspect SC files and export PNGs, GIFs and individual frames, or compare two versions.", "/convert-sc-to-png/"),
-        ("Extract faces", "Get transparent faceraw cutouts, including a workflow for CN faces.", "/guides/cn-faceraw/"),
-        ("Compare versions", "See what changed between two game versions, filtered by file type.", "/commands/#version-comparison"),
-    ]
-    feat_html = "".join(f'<a class="card" href="{BASE}{u}"><h3>{t}</h3><p>{d}</p></a>' for t, d, u in feats)
     asks = [("Is there a Brawl Stars modding bot?", "/brawl-stars-modding-bot/"), ("How do I get Brawl Stars 3D models?", "/brawl-stars-3d-models/"),
             ("How do I convert GLB to FBX?", "/convert-glb-to-fbx/"), ("How do I convert an SC file to PNG?", "/convert-sc-to-png/"),
-            ("How do I get a CN faceraw?", "/guides/cn-faceraw/"), ("What do all the modding terms mean?", "/glossary/")]
+            ("How do I get a CN faceraw?", "/guides/cn-faceraw/"), ("What do the modding terms mean?", "/glossary/")]
     asks_html = "".join(f'<li><a href="{BASE}{u}">{q}</a></li>' for q, u in asks)
-    def ico(paths):
-        return f'<span class="ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths}</svg></span>'
-    I = {
-        "search": ico('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>'),
-        "cube": ico('<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12"/><path d="M3 7l9 5 9-5"/>'),
-        "image": ico('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>'),
-        "film": ico('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 8l6 4-6 4z"/>'),
-        "face": ico('<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>'),
-        "swap": ico('<path d="M7 7h11l-3-3"/><path d="M17 17H6l3 3"/>'),
-        "list": ico('<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>'),
-        "help": ico('<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 .5c0 1.7-2.5 2-2.5 3.5"/><path d="M12 17h.01"/>'),
-        "book": ico('<path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z"/><path d="M4 16a4 4 0 014-4h12"/>'),
-    }
-    n_cmds = f"{len(cmds) // 10 * 10}+"
-    chip = lambda items: '<div class="chips-row">' + "".join(f'<span class="chip-s">{x}</span>' for x in items) + "</div>"
+    caps = [
+        ("find / send", "Fuzzy search Brawl Stars (Global and CN) and Clash Royale files by version, then download a result by number.", "/guides/find-and-download-assets/"),
+        ("3D models", "Convert between GLB, FBX, OBJ, STL, DAE, BLEND and SCW. Repair flat GLBs, fix UVs and merge animations.", "/guides/convert-and-fix-3d-models/"),
+        ("Textures", "Convert SCTX, KTX and PVR to PNG and back. A beta SCTX decoder is included.", "/commands/#texture-conversion-and-decoding"),
+        ("SC scenes", "Inspect SC files and export PNGs, GIFs and single frames.", "/convert-sc-to-png/"),
+        ("Faces", "Extract transparent faceraw cutouts, with a workflow for CN faces.", "/guides/cn-faceraw/"),
+        ("Version compare", "See what changed between two game versions, filtered by file type.", "/commands/#version-comparison"),
+    ]
+    caps_html = "".join(f'<li><span class="name">{n}</span><span class="desc">{d}</span><a class="go" href="{BASE}{u}">Read more</a></li>' for n, d, u in caps)
     body = f'''<main id="main">
-<section class="hero"><div class="wrap">
-<span class="pill"><i></i> Free Discord bot. No account needed</span>
-<h1>The modding bot for Brawl Stars and Supercell games</h1>
-<p class="lead">Find game assets, convert 3D models and textures, export SC scenes and extract faces, all with chat commands inside Discord.</p>
-<div class="hero-actions"><a class="btn primary lg" href="{INVITE}" rel="noopener">Add Collex to Discord</a><a class="btn lg" href="{BASE}/guides/basic-usage/">Quick start</a></div>
-<p class="trust">Brawl Stars &middot; Clash Royale &middot; Independent community project</p>
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<p class="kicker">Discord bot / Supercell modding</p>
+<h1>Find, convert and export Supercell game assets without leaving Discord.</h1>
+<p class="lead">Collex is a free Discord bot for Brawl Stars and Clash Royale modding. You send a command in a channel, and it searches game files, converts 3D models and textures, exports SC scenes and extracts character faces.</p>
+<div class="hero-actions"><a class="btn primary lg" href="{INVITE}" rel="noopener">Add to Discord</a><a class="btn lg" href="{BASE}/guides/basic-usage/">Read the quick start</a></div>
+<p class="trust">Free. No account or sign-up. Independent project, not affiliated with Supercell.</p>
+</div>
+<div class="sheet" aria-label="Command syntax">
+<div class="sheet-h"><span>Command syntax</span><span>prefix !</span></div>
+<pre><code><span class="c"># search game files, then download result 1</span>
+<span class="p">!find</span> shelly geo
+<span class="p">!send</span> 1
+
+<span class="c"># reply to an uploaded model to convert it</span>
+<span class="p">!fixglb</span>
+<span class="p">!glb2fbx</span>
+
+<span class="c"># list everything the bot can do</span>
+<span class="p">!help</span></code></pre>
+<div class="sheet-f">Exact output and file names depend on the game version. See the <a href="{BASE}/commands/">command reference</a>.</div>
+</div>
 </div></section>
 
-<div class="wrap"><div class="bento">
-<section class="tile t7 tall demo-tile" aria-label="Live example">
-<div class="dc" id="dc" role="img" aria-label="Animated example of a Discord chat: a user sends bot commands and Collex replies with search results and converted files.">
-<div class="dc-rail" aria-hidden="true"><span class="srv on">C</span><span class="srv">M</span><span class="srv">+</span></div>
-<div class="dc-chan" aria-hidden="true"><div class="dc-srv">Modding server</div><p>Text channels</p><span><i>#</i> general</span><span class="on"><i>#</i> modding</span><span><i>#</i> help</span></div>
-<div class="dc-main"><div class="dc-head" aria-hidden="true"><i>#</i> modding</div>
-<div class="dc-msgs" id="dc-msgs"></div>
-<div class="dc-typing" id="dc-typing" aria-hidden="true"><span class="dots"><b></b><b></b><b></b></span> <em>Collex</em> is typing...</div>
-<div class="dc-input" aria-hidden="true"><span class="plus">+</span><span id="dc-text" class="dc-text"></span><span class="caret"></span></div></div>
-</div>
-<div class="dc-tabs" role="tablist" aria-label="Example scenarios"><button role="tab" class="on" data-s="0">Find a model</button><button role="tab" data-s="1">Convert a model</button><button role="tab" data-s="2">Extract a face</button></div>
-<p class="dc-note">Illustrative example. Replies and file names vary.</p>
-</section>
+<section class="band"><div class="wrap"><div class="band-h"><h2>Capabilities</h2><p class="sub">What the bot does today. Each area has a guide or a command reference section.</p></div>
+<ul class="rows">{caps_html}</ul></div></section>
 
-<a class="tile t5 link" href="{BASE}/guides/find-and-download-assets/">{I["search"]}<h3>Find and download assets</h3><p>Fuzzy search Global, CN and Clash Royale files by version.</p>
-<div class="mini"><span class="p">!find</span> shelly geo<br><span class="p">!send</span> 1</div></a>
+<section class="band"><div class="wrap"><div class="band-h"><h2>Formats</h2><div><p class="fmt"><b>3D:</b> GLB, FBX, OBJ, STL, DAE, BLEND, SCW<br><b>Textures:</b> SCTX, KTX, PVR, PNG<br><b>Scenes:</b> SC to PNG, GIF, frames</p><p style="margin:14px 0 0"><a href="{BASE}/formats/">Full format reference</a></p></div></div></div></section>
 
-<a class="tile t5 link" href="{BASE}/guides/convert-and-fix-3d-models/">{I["cube"]}<h3>Convert 3D models</h3><p>Fix flat GLBs and convert between formats in one command.</p>
-{chip(["GLB","FBX","OBJ","STL","DAE","BLEND","SCW"])}</a>
-
-<a class="tile t4 link" href="{BASE}/commands/#texture-conversion-and-decoding">{I["image"]}<h3>Textures</h3><p>Convert game textures to PNG and back.</p>{chip(["SCTX","KTX","PVR","PNG"])}</a>
-
-<a class="tile t4 link" href="{BASE}/convert-sc-to-png/">{I["film"]}<h3>SC scenes</h3><p>Export scenes as images, GIFs or every frame.</p>{chip(["PNG","GIF","Frames"])}</a>
-
-<a class="tile t4 link" href="{BASE}/guides/cn-faceraw/">{I["face"]}<h3>Faces</h3><p>Transparent faceraw cutouts, including CN faces.</p>
-<div class="mini"><span class="p">!faceraw</span> colette</div></a>
-
-<div class="stat-row t12" style="grid-column:span 12;display:contents">
-<div class="tile t3 stat"><b>{n_cmds}</b><span>commands</span></div>
-<div class="tile t3 stat"><b>10+</b><span>file formats</span></div>
-<div class="tile t3 stat"><b>Free</b><span>no paid plans</span></div>
-<div class="tile t3 stat"><b>No</b><span>sign-up or login</span></div>
-</div>
-
-<section class="tile t8" id="finder">{I["list"]}<h2>Command finder</h2><p>Search every command by name, alias or task. Click one to copy an example.</p>
-<div style="margin-top:14px"><label class="sr" for="q">Search commands</label>
-<input id="q" type="search" placeholder="Try: glb, texture, face, animation..." autocomplete="off">
+<section class="band" id="finder"><div class="wrap"><div class="band-h"><h2>Command index</h2><div>
+<p class="sub">Search {len(cmds)} commands by name, alias or task. Select one to copy an example.</p>
+<label class="sr" for="q">Search commands</label>
+<input id="q" type="search" placeholder="glb, texture, face, animation" autocomplete="off">
 <div class="chips" role="group" aria-label="Filter by category">{chips}</div>
 <p id="count" class="muted" aria-live="polite" style="margin:0 0 8px;font-size:.85rem"></p>
 <ul id="results" class="results"></ul>
-<noscript><p>The command finder needs JavaScript. See the <a href="{BASE}/commands/">full command reference</a>.</p></noscript></div></section>
+<noscript><p>The command index needs JavaScript. See the <a href="{BASE}/commands/">full command reference</a>.</p></noscript>
+</div></div></div></section>
 
-<section class="tile t4" style="align-self:start">{I["swap"]}<h2>Start in 3 steps</h2>
-<ol class="steps">
-<li><strong>Invite the bot.</strong> Pick a server where you can manage the server.</li>
-<li><strong>Send a command.</strong> Try <code>!help</code> in any channel the bot can see.</li>
-<li><strong>Reply with a file.</strong> Upload a model and reply <code>!glb2fbx</code>.</li>
-</ol></section>
+<section class="band"><div class="wrap"><div class="band-h"><h2>Getting started</h2><ol class="steps">
+<li><span><strong>Invite the bot.</strong> Choose a server where you can manage the server.</span></li>
+<li><span><strong>Send a command.</strong> Try <code>!help</code> in a channel the bot can see.</span></li>
+<li><span><strong>Reply with a file.</strong> Upload a model and reply with <code>!glb2fbx</code>.</span></li>
+</ol></div></div></section>
 
-<section class="tile t6">{I["help"]}<h2>Quick answers</h2><div class="faq">{faq_html}</div><p style="margin-top:12px"><a href="{BASE}/faq/">Read the full FAQ</a></p></section>
-
-<section class="tile t6">{I["book"]}<h2>Popular questions</h2><ul class="asks">{asks_html}</ul></section>
-
-<section class="tile t12 cta-tile"><h2>Ready to mod faster?</h2><p>Add Collex to your server and run <code>!help</code>. Questions? The support server is open.</p>
-<div class="hero-actions"><a class="btn primary lg" href="{INVITE}" rel="noopener">Add Collex to Discord</a><a class="btn lg" href="{SUPPORT}" rel="noopener">Join the support server</a></div></section>
-</div></div>
+<section class="band"><div class="wrap two">
+<div><h2 class="h3s">Quick answers</h2><div class="faq">{faq_html}</div><p style="margin-top:14px"><a href="{BASE}/faq/">Read the full FAQ</a></p></div>
+<div><h2 class="h3s">Common questions</h2><ul class="asks">{asks_html}</ul></div>
+</div></section>
 </main>
 <script type="application/json" id="cmd-data">{data}</script>'''
     title = "Collex: Brawl Stars Modding Bot for Discord (Free)"

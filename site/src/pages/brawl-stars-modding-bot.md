@@ -43,7 +43,7 @@ No. Collex is an independent community project. It is not affiliated with, endor
 
 ## Is it free and private?
 
-Collex is free to use. It does not track users or servers and does not store personal data. See the [privacy policy](/privacy/) and the [terms of use](/terms/).
+Collex is free to use. It does not track users or servers and does not store personal data. See the [privacy policy](/privacy/) and the [terms of service](/terms/).
 
 ## Common questions
 

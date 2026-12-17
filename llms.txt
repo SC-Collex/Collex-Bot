@@ -23,7 +23,7 @@ Collex is not an official Supercell product and is not affiliated with or endors
 - [Glossary](https://github.com/SC-Collex/collex-bot/blob/main/docs/GLOSSARY.md): definitions of modding terms.
 - [Support](https://github.com/SC-Collex/collex-bot/blob/main/docs/SUPPORT.md): troubleshooting and how to get help.
 - [Privacy policy](https://github.com/SC-Collex/collex-bot/blob/main/docs/PRIVACY.md): what data Collex handles.
-- [Terms of use](https://github.com/SC-Collex/collex-bot/blob/main/docs/TERMS.md): acceptable use and disclaimers.
+- [Terms of Service](https://github.com/SC-Collex/collex-bot/blob/main/docs/TERMS.md): acceptable use and disclaimers.
 - [Changelog](https://github.com/SC-Collex/collex-bot/blob/main/docs/CHANGELOG.md): notable changes.
 
 ## Command groups

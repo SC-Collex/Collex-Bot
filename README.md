@@ -387,7 +387,7 @@ No, `!glbanim` accepts raw geometry and animation GLBs.
 | [Glossary](docs/GLOSSARY.md) | Modding terms explained |
 | [Support](docs/SUPPORT.md) | Troubleshooting, bug reports and the support server |
 | [Privacy policy](docs/PRIVACY.md) | What data Collex handles |
-| [Terms of use](docs/TERMS.md) | Acceptable use and disclaimers |
+| [Terms of Service](docs/TERMS.md) | Acceptable use and disclaimers |
 | [Changelog](docs/CHANGELOG.md) | Notable changes |
 | [Security](SECURITY.md) | Reporting abuse or security issues |
 

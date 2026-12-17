@@ -53,6 +53,6 @@ Describe the task you are trying to do, not only the command you want. Include a
 - [FAQ](FAQ.md)
 - [Supported formats](FORMATS.md)
 - [Privacy policy](PRIVACY.md)
-- [Terms of use](TERMS.md)
+- [Terms of Service](TERMS.md)
 - [Guides](GUIDES/README.md)
 - [Changelog](CHANGELOG.md)

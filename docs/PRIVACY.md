@@ -1,8 +1,8 @@
 # Collex Privacy Policy
 
-**Last updated:** December 16, 2026
+**Last updated:** December 17, 2026
 
-Collex is an independent Discord bot. It does not build profiles of users or servers, and it does not store personal data. This page explains exactly what that means.
+Collex is a free, independent Discord bot. It has no user accounts, no sign-in and no authentication of its own. It does not build profiles of users or servers, and it does not store personal data. This page explains exactly what that means.
 
 Questions: join the [support server](https://discord.gg/RFNVxd6TzD).
 
@@ -10,10 +10,12 @@ Questions: join the [support server](https://discord.gg/RFNVxd6TzD).
 
 ## 1. Summary
 
+- Collex is a free service. There are no accounts, no sign-in and no payments.
 - Collex does not track users or servers.
 - Collex does not store personal information, so there is nothing to export or delete.
 - The only thing recorded is an anonymous count of how many commands have been run.
 - Collex does not rate limit, monitor or follow individual users.
+- Collex does not sell, rent, trade or share data. It is not a data broker or reseller, and it has no personal data to sell.
 - Collex cannot be messaged directly. Direct messages to the bot are restricted.
 
 ## 2. What the bot handles
@@ -27,12 +29,16 @@ Collex reads messages in channels it can access only to detect its command prefi
 ### Usage statistics
 The bot keeps a simple total of how many commands have been executed. This count is not linked to any user, server or channel.
 
+### Adding the bot
+When you add Collex to a server, Discord shows you the permissions the bot requests, such as viewing channels, sending messages, embedding links, attaching files and adding reactions. Collex uses the standard bot authorization only. It does not ask for access to your Discord account details, your email address or your friends list.
+
 ## 3. What we do not collect
 
 - Usernames, user IDs or profiles
 - Server or channel information
 - Message history
 - Direct messages
+- Email addresses
 - Passwords, payment details or other account credentials
 
 ## 4. Third-party services

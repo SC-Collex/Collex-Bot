@@ -1,6 +1,20 @@
 (function () {
   'use strict';
 
+  // ---- Tile reveal and cursor glow
+  document.documentElement.classList.add('js');
+  var tiles = document.querySelectorAll('.tile');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.08 });
+    tiles.forEach(function (t, i) { t.style.transitionDelay = (i % 4) * 60 + 'ms'; io.observe(t); });
+  } else { tiles.forEach(function (t) { t.classList.add('in'); }); }
+  tiles.forEach(function (t) {
+    t.addEventListener('pointermove', function (e) {
+      var r = t.getBoundingClientRect();
+      t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
   // ---- Theme toggle (stored per viewer, safe if storage is blocked)
   var themeBtn = document.getElementById('theme');
   if (themeBtn) themeBtn.addEventListener('click', function () {

@@ -22,6 +22,19 @@ REPO = "https://github.com/SC-Collex/Collex-Bot"
 INVITE = "https://discord.com/oauth2/authorize?client_id=1504883703694758080&scope=bot&permissions=52288"
 SUPPORT = "https://discord.gg/RFNVxd6TzD"
 TODAY = date.today().isoformat()
+
+
+def git_date(*paths):
+    """Last commit date (YYYY-MM-DD) touching any of the given files; falls back to today."""
+    import subprocess
+    best = ""
+    for rel in paths:
+        try:
+            out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(rel)], cwd=ROOT, capture_output=True, text=True, timeout=20).stdout.strip()
+        except Exception:
+            out = ""
+        best = max(best, out)
+    return best or TODAY
 NAME = "Collex"
 
 # Source Markdown file (relative to repo root) -> URL path
@@ -259,7 +272,8 @@ def cta_box():
 
 
 # ---------------------------------------------------------------- pages
-pages = []  # (slug, priority)
+pages = []  # (slug, priority, lastmod)
+lastmods = {}
 
 
 def build_docs():
@@ -284,7 +298,8 @@ def build_docs():
             extra += jsonld({"@context": "https://schema.org", "@type": "HowTo", "name": h1, "description": desc,
                              "tool": [{"@type": "HowToTool", "name": "Collex Discord bot"}]})
         write(slug, layout(title, desc, slug, article(h1, inner, active=slug), extra, og, active=("/" + slug.split("/")[0] + "/")))
-        pages.append((slug, 0.9 if slug in ("commands", "faq", "guides") else 0.6))
+        lm = git_date(rel); lastmods[slug] = lm
+        pages.append((slug, 0.9 if slug in ("commands", "faq", "guides") else 0.6, lm))
 
 
 def parse_faq(body, rel):
@@ -304,10 +319,10 @@ def build_intent_pages():
         slug = meta["slug"]
         inner = render_md(body, f"site/src/pages/{p.name}")
         extra = jsonld({"@context": "https://schema.org", "@type": "Article", "headline": meta["h1"],
-                        "description": meta["description"], "dateModified": TODAY, "mainEntityOfPage": f"{SITE_URL}/{slug}/",
+                        "description": meta["description"], "dateModified": git_date(f"site/src/pages/{p.name}"), "mainEntityOfPage": f"{SITE_URL}/{slug}/",
                         "author": {"@type": "Organization", "name": NAME}, "publisher": {"@type": "Organization", "name": NAME}})
         write(slug, layout(meta["title"], meta["description"], slug, article(meta["h1"], inner, meta.get("kicker", ""), active=slug), extra, "article"))
-        pages.append((slug, 0.9))
+        pages.append((slug, 0.9, git_date(f"site/src/pages/{p.name}")))
 
 
 def build_home():
@@ -333,6 +348,9 @@ def build_home():
         "operatingSystem": "Discord", "url": f"{SITE_URL}/", "installUrl": INVITE,
         "description": "Free Discord bot for Brawl Stars and Clash Royale modding: asset search and download, 3D model conversion, texture conversion, SC scene export and faceraw extraction.",
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "isAccessibleForFree": True, "inLanguage": "en", "sameAs": [REPO, SUPPORT],
+        "featureList": ["Search and download Brawl Stars and Clash Royale game files", "Convert 3D models between GLB, FBX, OBJ, STL, DAE, BLEND and SCW", "Convert SCTX, KTX and PVR textures to PNG and back", "Export SC scenes as PNG, GIF and frames", "Extract transparent faceraw cutouts", "Compare two game versions"],
+        "author": {"@type": "Organization", "name": "Collex", "url": f"{SITE_URL}/", "sameAs": [REPO, SUPPORT]},
         "keywords": "Brawl Stars modding bot, Supercell modding, Brawl Stars 3D models, GLB to FBX, SC to PNG, SCTX converter, faceraw"})
     site_ld = jsonld({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": f"{SITE_URL}/"})
     asks = [("Is there a Brawl Stars modding bot?", "/brawl-stars-modding-bot/"), ("How do I get Brawl Stars 3D models?", "/brawl-stars-3d-models/"),
@@ -403,18 +421,47 @@ def build_home():
     title = "Collex: Brawl Stars Modding Bot for Discord (Free)"
     desc = "Collex is a free Discord bot for Brawl Stars and Clash Royale modding. Find and download game assets, convert 3D models and textures, export SC scenes and extract faces."
     write("", layout(title, desc, "", body, app_ld + site_ld + faq_ld, home=True))
-    pages.append(("", 1.0))
+    pages.append(("", 1.0, git_date("docs", "README.md", "site/build.py", "site/static/style.css")))
     (DIST / "commands.json").write_text(json.dumps(cmds, ensure_ascii=False))
+
+
+def build_ai_files():
+    """llms.txt (site links), llms-full.txt (all docs in one file) and raw Markdown copies for AI fetchers."""
+    (DIST / "docs").mkdir(exist_ok=True)
+    full = [f"# Collex: full documentation\n\nSource: {SITE_URL}/ . Collex is a free, independent Discord bot for Supercell game modding (Brawl Stars, Clash Royale). It is not affiliated with Supercell. Generated {TODAY}.\n"]
+    for rel, slug in DOC_PAGES.items():
+        text = (ROOT / rel).read_text()
+        shutil.copy(ROOT / rel, DIST / "docs" / (slug.replace("/", "-") + ".md"))
+        full.append(f"\n\n---\n\nPage URL: {SITE_URL}/{slug}/\n\n{text}")
+    (DIST / "llms-full.txt").write_text("".join(full))
+    root = (ROOT / "llms.txt").read_text() if (ROOT / "llms.txt").exists() else "# Collex\n"
+    base_blob = REPO + "/blob/main/docs/"
+    for rel, slug in DOC_PAGES.items():
+        root = root.replace(REPO.replace("Collex-Bot", "collex-bot") + "/blob/main/" + rel, f"{SITE_URL}/{slug}/")
+        root = root.replace(REPO + "/blob/main/" + rel, f"{SITE_URL}/{slug}/")
+    root = root.replace("/GUIDES/README.md", "/guides/")
+    extra = (f"\n## Website and machine-readable copies\n\n- Website: {SITE_URL}/\n- Full documentation in one file: {SITE_URL}/llms-full.txt\n"
+             f"- Raw Markdown of each page: {SITE_URL}/docs/ (for example {SITE_URL}/docs/commands.md)\n- Sitemap: {SITE_URL}/sitemap.xml\n"
+             f"- Command data (JSON): {SITE_URL}/commands.json\n\n## Popular questions\n\n"
+             f"- [Is there a Brawl Stars modding bot?]({SITE_URL}/brawl-stars-modding-bot/)\n"
+             f"- [How do I get Brawl Stars 3D models?]({SITE_URL}/brawl-stars-3d-models/)\n"
+             f"- [How do I convert GLB to FBX?]({SITE_URL}/convert-glb-to-fbx/)\n"
+             f"- [How do I convert an SC file to PNG?]({SITE_URL}/convert-sc-to-png/)\n")
+    (DIST / "llms.txt").write_text(root.rstrip() + "\n" + extra)
 
 
 def build_misc():
     shutil.copytree(SITE / "static", DIST / "assets", dirs_exist_ok=True)
-    if (ROOT / "llms.txt").exists():
-        shutil.copy(ROOT / "llms.txt", DIST / "llms.txt")
+    build_ai_files()
     shutil.copy(SITE / "static" / "favicon.png", DIST / "favicon.png")
-    urls = "".join(f"<url><loc>{SITE_URL}/{s + '/' if s else ''}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>" for s, p in pages)
+    urls = "".join(f"<url><loc>{SITE_URL}/{s + '/' if s else ''}</loc><lastmod>{lm}</lastmod></url>" for s, p, lm in pages)
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>")
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    agents = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai",
+              "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot", "DuckDuckBot", "CCBot"]
+    rb = "# Collex documentation is public. Search engines and AI crawlers are welcome.\n"
+    rb += "".join(f"User-agent: {a}\nAllow: /\n\n" for a in agents)
+    rb += f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+    (DIST / "robots.txt").write_text(rb)
     body = f'<main id="main" class="wrap doc"><article class="prose"><h1>Page not found</h1><p>That page does not exist. Try the <a href="{BASE}/">home page</a>, the <a href="{BASE}/commands/">command reference</a> or the <a href="{BASE}/faq/">FAQ</a>.</p></article></main>'
     (DIST / "404.html").write_text(layout("Page not found | Collex", "Page not found.", "404", body).replace("<head>", '<head><meta name="robots" content="noindex">', 1))
 

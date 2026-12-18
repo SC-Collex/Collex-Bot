@@ -16,7 +16,7 @@ import markdown
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 DIST = SITE / "dist"
-SITE_URL = os.environ.get("SITE_URL", "https://sc-collex.github.io/Collex-Bot").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://collex.site").rstrip("/")
 BASE = "/" + SITE_URL.split("//", 1)[1].split("/", 1)[1] if SITE_URL.count("/") > 2 else ""
 REPO = "https://github.com/SC-Collex/Collex-Bot"
 INVITE = "https://discord.com/oauth2/authorize?client_id=1504883703694758080&scope=bot&permissions=52288"
